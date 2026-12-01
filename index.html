@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UCore SHOP — Marketplace y Comparador de Herramientas Digitales</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        void: '#050507',
+                        obsidian: '#0B0D12',
+                        surface: '#11141D',
+                        surfaceLight: '#181D2A',
+                        electric: {
+                            400: '#60A5FA',
+                            500: '#3B82F6',
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos base y paleta estricta: Negro profundo, Azul eléctrico y Blanco puro */
+        body {
+            background-color: #050507;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050507;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3B82F6;
+        }
+
+        /* Efectos Glassmorphism y Resplandor Azul */
+        .glass-panel {
+            background: rgba(11, 13, 18, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(59, 130, 246, 0.18);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(17, 20, 29, 0.9) 0%, rgba(11, 13, 18, 0.95) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(59, 130, 246, 0.55);
+            box-shadow: 0 14px 34px -10px rgba(29, 78, 216, 0.35);
+        }
+
+        .glow-blue {
+            box-shadow: 0 0 28px -4px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Cuadrícula tecnológica de fondo */
+        .bg-tech-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+        }
+
+        /* Animaciones suaves */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-view {
+            animation: fadeSlideUp 0.3s ease-out forwards;
+        }
+
+        @keyframes floatPixel {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-2.5px); }
+        }
+        .pixel-float {
+            animation: floatPixel 2.4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col selection:bg-electric-600 selection:text-white">
+
+    <!-- ==================== BARRA DE NAVEGACIÓN SUPERIOR ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-void/90 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            
+            <!-- LOGO OFICIAL UCore SHOP (Fiel a la imagen proporcionada) -->
+            <a href="#" onclick="switchView('explore'); return false;" class="flex items-center shrink-0 group focus:outline-none" aria-label="UCore SHOP Inicio">
+                <svg class="h-11 sm:h-12 w-auto" viewBox="0 0 330 105" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="ucoreBlueGrad" x1="115" y1="15" x2="215" y2="85" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#3B82F6"/>
+                            <stop offset="55%" stop-color="#2563EB"/>
+                            <stop offset="100%" stop-color="#1D4ED8"/>
+                        </linearGradient>
+                        <linearGradient id="circuitGrad" x1="132" y1="58" x2="235" y2="82" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#3B82F6"/>
+                            <stop offset="100%" stop-color="#1D4ED8"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Texto "UC" en Blanco Puro Grueso -->
+                    <text x="6" y="62" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="56" letter-spacing="-2.5">UC</text>
+                    
+                    <!-- Texto "ore" en Degradado Azul Eléctrico -->
+                    <text x="89" y="62" fill="url(#ucoreBlueGrad)" font-family="Inter, sans-serif" font-weight="900" font-size="56" letter-spacing="-2">ore</text>
+
+                    <!-- Trazado de Circuito Azul debajo de la "r" hacia el carrito -->
+                    <path d="M137 61 L137 68 C137 77 143 82 153 82 L222 82" stroke="url(#circuitGrad)" stroke-width="5" stroke-linecap="round" fill="none"/>
+                    <!-- Nodo circular del circuito -->
+                    <circle cx="227" cy="82" r="5.5" stroke="#2563EB" stroke-width="3.5" fill="#050507"/>
+
+                    <!-- Píxeles flotando encima del carrito -->
+                    <g class="pixel-float">
+                        <rect x="255" y="14" width="5" height="5" rx="1" fill="#FFFFFF"/>
+                        <rect x="267" y="10" width="6.5" height="6.5" rx="1" fill="#FFFFFF"/>
+                        <rect x="281" y="15" width="4.5" height="4.5" rx="1" fill="#FFFFFF"/>
+                        <rect x="262" y="23" width="4.5" height="4.5" rx="1" fill="#FFFFFF"/>
+                        <rect x="274" y="21" width="5.5" height="5.5" rx="1" fill="#FFFFFF"/>
+                        <rect x="287" y="23" width="4" height="4" rx="1" fill="#FFFFFF"/>
+                    </g>
+
+                    <!-- Carrito de compras blanco -->
+                    <path d="M235 33 H245 L253 63 H288 L296 41 H250" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <circle cx="257" cy="72" r="4.5" fill="#FFFFFF"/>
+                    <circle cx="284" cy="72" r="4.5" fill="#FFFFFF"/>
+
+                    <!-- Palabra "SHOP" en azul debajo del carrito -->
+                    <text x="242" y="96" fill="#2563EB" font-family="Inter, sans-serif" font-weight="800" font-size="18.5" letter-spacing="1.8">SHOP</text>
+                </svg>
+            </a>
+
+            <!-- Navegación Central por Vistas (Desktop) -->
+            <nav class="hidden md:flex items-center gap-1.5 bg-obsidian p-1.5 rounded-2xl border border-white/10">
+                <button onclick="switchView('explore')" id="nav-explore" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer bg-electric-600 text-white shadow-md shadow-electric-600/25">
+                    Explorar y Comprar
+                </button>
+                <button onclick="switchView('sell')" id="nav-sell" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer text-white/70 hover:text-white">
+                    Vender Herramienta
+                </button>
+                <button onclick="switchView('dashboard')" id="nav-dashboard" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer text-white/70 hover:text-white flex items-center gap-2">
+                    <span>Mis Compras y Ventas</span>
+                    <span id="badgeDashboardCount" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-electric-600/30 text-electric-400 border border-electric-500/40">2</span>
+                </button>
+            </nav>
+
+            <!-- Botones de Acción Derecha (Carrito + CTA) -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <!-- Botón Abrir Carrito -->
+                <button onclick="toggleCartDrawer(true)" class="relative p-2.5 rounded-xl bg-obsidian hover:bg-surfaceLight border border-white/10 hover:border-electric-500/50 text-white transition cursor-pointer" aria-label="Carrito de compras">
+                    <i class="ph-bold ph-shopping-cart text-xl"></i>
+                    <span id="cartBadge" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-electric-600 text-white text-[11px] font-extrabold flex items-center justify-center shadow-lg shadow-electric-600/50">
+                        0
+                    </span>
+                </button>
+
+                <!-- Botón Rápido Vender -->
+                <button onclick="switchView('sell')" class="hidden sm:inline-flex items-center gap-2 bg-electric-600 hover:bg-electric-500 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition shadow-lg shadow-electric-600/30 active:scale-95 cursor-pointer">
+                    <i class="ph-bold ph-plus-circle text-lg"></i>
+                    <span>Publicar</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navegación Móvil Inferior del Header -->
+        <div class="flex md:hidden items-center justify-around border-t border-white/10 bg-obsidian/95 px-2 py-2">
+            <button onclick="switchView('explore')" id="mob-explore" class="mob-tab flex-1 py-1.5 text-xs font-bold rounded-lg bg-electric-600 text-white text-center cursor-pointer">
+                Explorar
+            </button>
+            <button onclick="switchView('sell')" id="mob-sell" class="mob-tab flex-1 py-1.5 text-xs font-bold rounded-lg text-white/70 text-center cursor-pointer">
+                Vender
+            </button>
+            <button onclick="switchView('dashboard')" id="mob-dashboard" class="mob-tab flex-1 py-1.5 text-xs font-bold rounded-lg text-white/70 text-center cursor-pointer">
+                Mis Compras/Ventas
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== VISTA 1: EXPLORAR Y COMPRAR ==================== -->
+    <div id="view-explore" class="view-section flex-1 animate-view">
+        <!-- Hero Banner Tecnológico -->
+        <section class="relative overflow-hidden border-b border-white/10 bg-tech-grid pt-10 pb-12 px-4 sm:px-6 lg:px-8">
+            <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[650px] h-[260px] bg-electric-600/20 blur-[130px] rounded-full pointer-events-none"></div>
+
+            <div class="max-w-5xl mx-auto text-center relative z-10">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-electric-600/15 border border-electric-500/40 text-electric-400 text-xs font-bold mb-5">
+                    <span class="w-2 h-2 rounded-full bg-electric-500 animate-ping"></span>
+                    ECOSISTEMA DIGITAL UCORE SHOP
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white mb-4 leading-tight">
+                    Compra, Vende y Compara <br class="hidden sm:inline">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-electric-400 to-electric-600">Herramientas Digitales</span>
+                </h1>
+                <p class="text-white/70 text-sm sm:text-lg max-w-2xl mx-auto mb-8">
+                    Adquiere software independiente con entrega inmediata de licencia, publica tus propias creaciones y analiza hasta 3 herramientas lado a lado.
+                </p>
+
+                <!-- Buscador Principal -->
+                <div class="max-w-2xl mx-auto relative">
+                    <i class="ph-bold ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-electric-400 text-xl"></i>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Buscar por nombre, tecnología, API, automatización, UI..." 
+                        class="w-full bg-obsidian/90 border border-white/15 focus:border-electric-500 rounded-2xl pl-12 pr-4 py-3.5 text-sm sm:text-base text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-electric-600/40 shadow-xl transition"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <!-- Controles de Filtrado y Catálogo -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-28">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+                <!-- Categorías -->
+                <div id="categoryButtons" class="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0">
+                    <button data-cat="Todos" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-electric-600 text-white transition cursor-pointer whitespace-nowrap shadow-md shadow-electric-600/20">
+                        Todos
+                    </button>
+                    <button data-cat="IA" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-obsidian text-white/70 hover:text-white border border-white/10 transition cursor-pointer whitespace-nowrap">
+                        IA
+                    </button>
+                    <button data-cat="Desarrollo" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-obsidian text-white/70 hover:text-white border border-white/10 transition cursor-pointer whitespace-nowrap">
+                        Desarrollo
+                    </button>
+                    <button data-cat="Automatización" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-obsidian text-white/70 hover:text-white border border-white/10 transition cursor-pointer whitespace-nowrap">
+                        Automatización
+                    </button>
+                    <button data-cat="Diseño" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-obsidian text-white/70 hover:text-white border border-white/10 transition cursor-pointer whitespace-nowrap">
+                        Diseño
+                    </button>
+                </div>
+
+                <!-- Ordenamiento y Contador -->
+                <div class="flex items-center justify-between lg:justify-end gap-3">
+                    <span id="catalogCounter" class="text-xs font-medium text-white/60">6 herramientas disponibles</span>
+                    <select id="sortSelect" class="bg-obsidian border border-white/15 text-xs sm:text-sm text-white rounded-xl px-3.5 py-2 focus:outline-none focus:border-electric-500 cursor-pointer">
+                        <option value="featured">Orden: Destacados</option>
+                        <option value="price-asc">Precio: Menor a Mayor</option>
+                        <option value="price-desc">Precio: Mayor a Menor</option>
+                        <option value="rating">Mejor Valoración</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Grid de Herramientas -->
+            <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Tarjetas generadas dinámicamente -->
+            </div>
+
+            <!-- Estado Sin Resultados -->
+            <div id="noResultsBox" class="hidden text-center py-16 glass-panel rounded-2xl">
+                <i class="ph-bold ph-magnifying-glass text-4xl text-electric-500 mb-3 inline-block"></i>
+                <h3 class="text-lg font-bold text-white mb-1">No hay herramientas que coincidan</h3>
+                <p class="text-sm text-white/60 mb-5">Prueba con otra palabra clave o restaura los filtros.</p>
+                <button onclick="resetCatalogFilters()" class="px-5 py-2.5 bg-electric-600 hover:bg-electric-500 text-white text-sm font-bold rounded-xl transition cursor-pointer">
+                    Ver todas las herramientas
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== VISTA 2: VENDER HERRAMIENTA ==================== -->
+    <div id="view-sell" class="view-section hidden flex-1 animate-view py-10 px-4 sm:px-6 lg:px-8 pb-28">
+        <div class="max-w-3xl mx-auto">
+            <div class="mb-8">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-electric-400 mb-2">Portal de Creadores</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-white mb-2">Publica y Vende tu Herramienta Digital</h2>
+                <p class="text-sm sm:text-base text-white/70">Completa la ficha técnica de tu producto. Aparecerá inmediatamente en el catálogo principal de UCore SHOP y en tu panel de ventas.</p>
+            </div>
+
+            <form id="publishToolForm" class="glass-panel rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl">
+                <!-- Fila 1: Nombre y Categoría -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-white/80 mb-2">Nombre de la herramienta *</label>
+                        <input type="text" id="sellName" required placeholder="Ej. NexusScraper Pro" class="w-full bg-void border border-white/15 focus:border-electric-500 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-white/80 mb-2">Categoría *</label>
+                        <select id="sellCategory" required class="w-full bg-void border border-white/15 focus:border-electric-500 rounded-xl px-4 py-3 text-sm text-white focus:outline-none">
+                            <option value="IA">IA</option>
+                            <option value="Desarrollo">Desarrollo</option>
+                            <option value="Automatización">Automatización</option>
+                            <option value="Diseño">Diseño</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Fila 2: Precio, Licencia y Nivel -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-white/80 mb-2">Precio (USD) *</label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-electric-400 font-bold">$</span>
+                            <input type="number" id="sellPrice" min="0" step="0.01" required placeholder="29.00" class="w-full bg-void border border-white/15 focus:border-electric-500 rounded-xl pl-8 pr-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-white/80 mb-2">Tipo de Licencia *</label>
+                        <select id="sellLicense" required class="w-full bg-void border border-white/15 focus:border-electric-500 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none">
+                            <option value="Pago único">Pago único</option>
+                            <option value="Suscripción mensual">Suscripción mensual</option>
+                            <option value="Código abierto">Código abierto</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-white/80 mb-2">Nivel de Dificultad *</label>
+                        <select id="sellDifficulty" required class="w-full bg-void border border-white/15 focus:border-electric-500 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none">
+                            <option value="Principiante (No-Code)">Principiante (No-Code)</option>
+                            <option value="Intermedio">Intermedio</option>
+                            <option value="Avanzado (Dev)">Avanzado (Dev)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Fila 3: Icono y Soporte -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-white/80 mb-2">Icono Visual de la Herramienta</label>
+                        <select id="sellIcon" class="w-full bg-void border border-white/15 focus:border-electric-500 rounded-xl px-4 py-3 text-sm text-white focus:outline-none">
+                            <option value="ph-robot">Robot / Inteligencia Artificial</option>
+                            <option value="ph-code">Código / Desarrollo</option>
+                            <option value="ph-lightning">Rayo / Automatización Rápida</option>
+                            <option value="ph-bezier-curve">Vector / Diseño UI</option>
+                            <option value="ph-database">Base de Datos / API</option>
+                            <option value="ph-shield-check">Seguridad / Auditoría</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-white/80 mb-2">Nivel de Soporte Incluido</label>
+                        <select id="sellSupport" class="w-full bg-void border border-white/15 focus:border-electric-500 rounded-xl px-4 py-3 text-sm text-white focus:outline-none">
+                            <option value="Soporte Prioritario 24/7">Soporte Prioritario 24/7</option>
+                            <option value="Email y Discord">Email y Discord</option>
+                            <option value="Documentación y Comunidad">Documentación y Comunidad</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Descripción -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-white/80 mb-2">Descripción del Producto *</label>
+                    <textarea id="sellDescription" rows="3" required placeholder="Describe detalladamente qué hace tu herramienta, qué problema resuelve y qué incluye la descarga..." class="w-full bg-void border border-white/15 focus:border-electric-500 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none resize-none"></textarea>
+                </div>
+
+                <!-- 3 Características Clave -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-white/80 mb-2">3 Características Principales (Se mostrarán en la tabla comparativa) *</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <input type="text" id="sellFeat1" required placeholder="1. Ej. API REST incluida" class="w-full bg-void border border-white/15 focus:border-electric-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-white/30 focus:outline-none">
+                        <input type="text" id="sellFeat2" required placeholder="2. Ej. Exportación JSON/CSV" class="w-full bg-void border border-white/15 focus:border-electric-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-white/30 focus:outline-none">
+                        <input type="text" id="sellFeat3" required placeholder="3. Ej. Actualizaciones gratis" class="w-full bg-void border border-white/15 focus:border-electric-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-white/30 focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- Botón Publicar -->
+                <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <span class="text-xs text-white/50">Publicación instantánea • Sin tarifas ocultas</span>
+                    <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-electric-600 hover:bg-electric-500 text-white font-bold text-sm px-7 py-3.5 rounded-xl transition shadow-lg shadow-electric-600/30 cursor-pointer">
+                        <i class="ph-bold ph-rocket-launch text-lg"></i>
+                        <span>Publicar en UCore SHOP</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== VISTA 3: MIS COMPRAS Y VENTAS ==================== -->
+    <div id="view-dashboard" class="view-section hidden flex-1 animate-view py-10 px-4 sm:px-6 lg:px-8 pb-28">
+        <div class="max-w-7xl mx-auto">
+            <!-- Encabezado y KPIs -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-electric-400">Panel de Usuario</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">Mis Compras y Ventas</h2>
+                </div>
+
+                <!-- Tarjetas de Resumen Financiero -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+                    <div class="glass-panel px-4 py-3 rounded-xl">
+                        <div class="text-[11px] text-white/60 uppercase font-semibold">Ingresos por Ventas</div>
+                        <div id="kpiEarnings" class="text-xl sm:text-2xl font-black text-electric-400 mt-0.5">$0.00</div>
+                    </div>
+                    <div class="glass-panel px-4 py-3 rounded-xl">
+                        <div class="text-[11px] text-white/60 uppercase font-semibold">En Venta</div>
+                        <div id="kpiPublished" class="text-xl sm:text-2xl font-black text-white mt-0.5">0</div>
+                    </div>
+                    <div class="glass-panel px-4 py-3 rounded-xl col-span-2 sm:col-span-1">
+                        <div class="text-[11px] text-white/60 uppercase font-semibold">Licencias Adquiridas</div>
+                        <div id="kpiPurchased" class="text-xl sm:text-2xl font-black text-white mt-0.5">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dos Columnas: Compras vs Ventas -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Columna Izquierda: Herramientas Compradas -->
+                <section class="glass-panel rounded-2xl p-6">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-electric-600/20 text-electric-400 flex items-center justify-center">
+                                <i class="ph-bold ph-key text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-bold text-white">Herramientas Compradas</h3>
+                                <p class="text-xs text-white/50">Tus licencias activas y descargas</p>
+                            </div>
+                        </div>
+                        <button onclick="switchView('explore')" class="text-xs font-bold text-electric-400 hover:underline cursor-pointer">
+                            + Explorar más
+                        </button>
+                    </div>
+
+                    <div id="purchasedListContainer" class="space-y-4">
+                        <!-- Lista dinámica de compras -->
+                    </div>
+                </section>
+
+                <!-- Columna Derecha: Herramientas Publicadas (Ventas) -->
+                <section class="glass-panel rounded-2xl p-6">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-electric-600/20 text-electric-400 flex items-center justify-center">
+                                <i class="ph-bold ph-storefront text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-bold text-white">Mis Herramientas en Venta</h3>
+                                <p class="text-xs text-white/50">Productos publicados por ti en el catálogo</p>
+                            </div>
+                        </div>
+                        <button onclick="switchView('sell')" class="text-xs font-bold text-electric-400 hover:underline cursor-pointer">
+                            + Publicar nueva
+                        </button>
+                    </div>
+
+                    <div id="publishedListContainer" class="space-y-4">
+                        <!-- Lista dinámica de ventas -->
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== BARRA FLOTANTE DEL COMPARADOR ==================== -->
+    <div id="compareFloatingBar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-4xl bg-obsidian/95 backdrop-blur-xl border border-electric-500/60 rounded-2xl p-3.5 sm:px-6 shadow-2xl glow-blue transition-all duration-300 translate-y-32 opacity-0 pointer-events-none">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 w-full sm:w-auto overflow-x-auto">
+                <div class="flex items-center gap-2 text-xs font-extrabold text-electric-400 whitespace-nowrap">
+                    <i class="ph-bold ph-scales text-lg"></i>
+                    <span>Comparador (<span id="compareCounter">0</span>/3):</span>
+                </div>
+                <div id="comparePills" class="flex items-center gap-2">
+                    <!-- Pills dinámicas -->
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+                <button onclick="clearCompare()" class="px-3 py-2 text-xs font-semibold text-white/60 hover:text-white transition cursor-pointer">
+                    Vaciar
+                </button>
+                <button onclick="openCompareModal()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-electric-600 hover:bg-electric-500 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition shadow-lg shadow-electric-600/30 cursor-pointer">
+                    <span>Comparar Ahora</span>
+                    <i class="ph-bold ph-arrows-left-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== DRAWER LATERAL: CARRITO DE COMPRAS ==================== -->
+    <div id="cartOverlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden transition-opacity"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-obsidian border-l border-white/15 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Header Carrito -->
+        <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between bg-void">
+            <div class="flex items-center gap-2.5">
+                <i class="ph-bold ph-shopping-cart text-electric-500 text-xl"></i>
+                <h3 class="text-base font-extrabold text-white">Tu Carrito de Compras</h3>
+            </div>
+            <button onclick="toggleCartDrawer(false)" class="p-1.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 transition cursor-pointer">
+                <i class="ph-bold ph-x text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Lista de Items -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Items del carrito -->
+        </div>
+
+        <!-- Footer Carrito y Checkout -->
+        <div id="cartFooter" class="p-6 border-t border-white/10 bg-void space-y-4">
+            <div class="flex items-center justify-between text-sm">
+                <span class="text-white/60">Subtotal</span>
+                <span id="cartSubtotal" class="font-bold text-white">$0.00 USD</span>
+            </div>
+            <div class="flex items-center justify-between text-base border-t border-white/10 pt-3">
+                <span class="font-bold text-white">Total a Pagar</span>
+                <span id="cartTotal" class="text-xl font-black text-electric-400">$0.00 USD</span>
+            </div>
+            <button id="btnProceedCheckout" onclick="openCheckoutModal()" class="w-full py-3.5 px-5 bg-electric-600 hover:bg-electric-500 disabled:opacity-40 disabled:pointer-events-none text-white font-bold text-sm rounded-xl transition shadow-lg shadow-electric-600/30 flex items-center justify-center gap-2 cursor-pointer">
+                <i class="ph-bold ph-lock-key"></i>
+                <span>Proceder al Pago</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== MODAL: CHECKOUT SIMULADO ==================== -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="bg-obsidian border border-electric-500/40 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-view">
+            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-void">
+                <div class="flex items-center gap-2">
+                    <i class="ph-bold ph-shield-check text-electric-500 text-xl"></i>
+                    <h3 class="text-base font-extrabold text-white">Finalizar Compra Segura</h3>
+                </div>
+                <button onclick="closeCheckoutModal()" class="text-white/60 hover:text-white p-1 rounded-lg cursor-pointer">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <div id="checkoutBody" class="p-6 space-y-5">
+                <!-- Resumen -->
+                <div class="bg-void border border-white/10 rounded-xl p-4 flex items-center justify-between">
+                    <div>
+                        <div class="text-xs text-white/60">Herramientas en orden</div>
+                        <div id="checkoutItemCount" class="text-sm font-bold text-white">1 producto digital</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs text-white/60">Total USD</div>
+                        <div id="checkoutTotalAmount" class="text-xl font-black text-electric-400">$0.00</div>
+                    </div>
+                </div>
+
+                <!-- Selección Método de Pago -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-white/70 mb-2.5">Método de Pago</label>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <button type="button" onclick="selectPaymentMethod('Tarjeta')" class="pay-method-btn active flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl border border-electric-500 bg-electric-600/15 text-white text-xs font-bold cursor-pointer">
+                            <i class="ph-bold ph-credit-card text-xl text-electric-400"></i>
+                            <span>Tarjeta</span>
+                        </button>
+                        <button type="button" onclick="selectPaymentMethod('PayPal')" class="pay-method-btn flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl border border-white/10 bg-void text-white/70 hover:text-white text-xs font-bold cursor-pointer">
+                            <i class="ph-bold ph-wallet text-xl text-electric-400"></i>
+                            <span>PayPal</span>
+                        </button>
+                        <button type="button" onclick="selectPaymentMethod('Cripto')" class="pay-method-btn flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl border border-white/10 bg-void text-white/70 hover:text-white text-xs font-bold cursor-pointer">
+                            <i class="ph-bold ph-currency-btc text-xl text-electric-400"></i>
+                            <span>Cripto</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Campos Simulados -->
+                <div id="paymentFields" class="space-y-3">
+                    <div>
+                        <label class="block text-xs text-white/60 mb-1">Correo para entrega de licencias</label>
+                        <input type="email" id="checkoutEmail" value="usuario@ucoreshop.com" class="w-full bg-void border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-electric-500">
+                    </div>
+                    <div id="cardNumberGroup">
+                        <label class="block text-xs text-white/60 mb-1">Número de Tarjeta (Simulado)</label>
+                        <input type="text" value="4532 •••• •••• 8910" readonly class="w-full bg-void/60 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white/80 font-mono">
+                    </div>
+                </div>
+
+                <button onclick="completeOrder()" class="w-full py-3.5 px-5 bg-electric-600 hover:bg-electric-500 text-white font-extrabold text-sm rounded-xl transition shadow-lg shadow-electric-600/30 flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="ph-bold ph-check-circle text-lg"></i>
+                    <span>Confirmar Pago y Generar Licencias</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: COMPARADOR LADO A LADO ==================== -->
+    <div id="compareModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="bg-obsidian border border-electric-500/40 w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden animate-view max-h-[90vh] flex flex-col">
+            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-void">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-electric-600/20 text-electric-400 flex items-center justify-center">
+                        <i class="ph-bold ph-scales text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-white">Comparativa Técnica UCore SHOP</h3>
+                        <p class="text-xs text-white/60">Análisis detallado de especificaciones, licencias y soporte</p>
+                    </div>
+                </div>
+                <button onclick="closeCompareModal()" class="text-white/60 hover:text-white p-1.5 rounded-lg hover:bg-white/10 cursor-pointer">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <div id="compareTableWrapper" class="p-6 overflow-x-auto overflow-y-auto">
+                <!-- Tabla generada dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NOTIFICACIÓN TOAST ==================== -->
+    <div id="toastNotification" class="fixed top-24 right-4 z-50 flex items-center gap-3 bg-obsidian border border-electric-500 text-white px-4 py-3 rounded-xl shadow-2xl glow-blue transition-all duration-300 translate-x-[120%] opacity-0 pointer-events-none">
+        <i id="toastIcon" class="ph-fill ph-check-circle text-electric-400 text-xl"></i>
+        <span id="toastText" class="text-xs sm:text-sm font-semibold">Operación exitosa</span>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-white/10 bg-void py-8 px-4 mt-auto">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+            <div class="flex items-center gap-2">
+                <span class="font-black text-white">UC<span class="text-electric-500">ore</span> <span class="text-electric-600">SHOP</span></span>
+                <span>• Marketplace y Comparador de Herramientas Digitales</span>
+            </div>
+            <div>Paleta oficial Negro, Azul Eléctrico y Blanco • Todos los derechos reservados</div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT DE LA APLICACIÓN ==================== -->
+    <script>
+        // 1. CATÁLOGO INICIAL DE HERRAMIENTAS DIGITALES
+        let tools = [
+            {
+                id: 101,
+                name: "AutoFlow AI Studio",
+                category: "IA",
+                price: 39.00,
+                license: "Suscripción mensual",
+                rating: 4.9,
+                reviews: 142,
+                difficulty: "Principiante (No-Code)",
+                support: "Soporte Prioritario 24/7",
+                creator: "UCore Labs",
+                icon: "ph-robot",
+                description: "Orquestador visual de agentes de IA que conecta GPT-4, Claude y tus APIs privadas en flujos automatizados sin escribir código.",
+                features: ["Flujos ilimitados con Webhooks", "Integración nativa con OpenAI y Anthropic", "Panel de analítica en tiempo real"]
+            },
+            {
+                id: 102,
+                name: "CodeOptim CLI & SDK",
+                category: "Desarrollo",
+                price: 49.00,
+                license: "Pago único",
+                rating: 4.8,
+                reviews: 98,
+                difficulty: "Avanzado (Dev)",
+                support: "Email y Discord",
+                creator: "DevCore Team",
+                icon: "ph-code",
+                description: "Analizador estático y optimizador de bundles JavaScript/TypeScript que reduce hasta un 60% el tiempo de carga en producción.",
+                features: ["Auditoría automática de rendimiento", "Integración CI/CD con GitHub Actions", "Actualizaciones de por vida"]
+            },
+            {
+                id: 103,
+                name: "DataCraft Scraper Pro",
+                category: "Automatización",
+                price: 29.00,
+                license: "Pago único",
+                rating: 4.7,
+                reviews: 215,
+                difficulty: "Intermedio",
+                support: "Soporte Prioritario 24/7",
+                creator: "ByteForge",
+                icon: "ph-lightning",
+                description: "Motor de extracción de datos web con rotación inteligente de proxies y exportación directa a JSON, CSV o PostgreSQL.",
+                features: ["Exportación JSON, CSV y SQL", "Bypass inteligente de captchas", "Programador de tareas Cron"]
+            },
+            {
+                id: 104,
+                name: "Obsidian Cyber UI Kit",
+                category: "Diseño",
+                price: 34.00,
+                license: "Pago único",
+                rating: 4.9,
+                reviews: 184,
+                difficulty: "Principiante (No-Code)",
+                support: "Documentación y Comunidad",
+                creator: "PixelCore",
+                icon: "ph-bezier-curve",
+                description: "Biblioteca con +400 componentes dark-mode en Figma y Tailwind CSS diseñados para dashboards SaaS y fintech.",
+                features: ["+400 Componentes Figma y HTML", "Sistema de diseño 100% responsivo", "Tokens de color accesibles"]
+            },
+            {
+                id: 105,
+                name: "OpenVault Auth Engine",
+                category: "Desarrollo",
+                price: 0.00,
+                license: "Código abierto",
+                rating: 4.6,
+                reviews: 310,
+                difficulty: "Intermedio",
+                support: "Documentación y Comunidad",
+                creator: "OpenCore Community",
+                icon: "ph-shield-check",
+                description: "Servidor ligero de autenticación OAuth2, JWT y Passkeys listo para desplegar en Docker en menos de 2 minutos.",
+                features: ["Soporte Passkeys y 2FA", "Despliegue en 1 clic con Docker", "Sin límites de usuarios activos"]
+            },
+            {
+                id: 106,
+                name: "MailPulse Webhook Bot",
+                category: "Automatización",
+                price: 19.00,
+                license: "Suscripción mensual",
+                rating: 4.7,
+                reviews: 76,
+                difficulty: "Principiante (No-Code)",
+                support: "Email y Discord",
+                creator: "SyncWave",
+                icon: "ph-database",
+                description: "Convierte cualquier evento de Stripe, Supabase o GitHub en notificaciones transaccionales personalizadas por correo y Telegram.",
+                features: ["Plantillas HTML responsivas", "Logs de entrega detallados", "Flujos ilimitados con Webhooks"]
+            }
+        ];
+
+        // 2. ESTADO DE LA APLICACIÓN
+        let currentView = "explore";
+        let activeCategory = "Todos";
+        let searchTerm = "";
+        let sortOption = "featured";
+        let compareIds = []; // Máximo 3 IDs
+        let cart = []; // Array de objetos herramienta
+        let selectedPayment = "Tarjeta";
+
+        // Datos iniciales del panel "Mis Compras y Ventas"
+        let myPurchases = [
+            {
+                id: 104,
+                name: "Obsidian Cyber UI Kit",
+                price: 34.00,
+                license: "Pago único",
+                date: "28 Nov 2026",
+                key: "UCORE-884A-992F-UI26"
+            }
+        ];
+
+        let mySales = [
+            {
+                id: 101,
+                name: "AutoFlow AI Studio",
+                price: 39.00,
+                salesCount: 14,
+                status: "Activo"
+            }
+        ];
+
+        // 3. NAVEGACIÓN ENTRE VISTAS
+        function switchView(viewName) {
+            currentView = viewName;
+
+            // Ocultar todas las vistas
+            document.querySelectorAll(".view-section").forEach(el => el.classList.add("hidden"));
+            document.getElementById(`view-${viewName}`).classList.remove("hidden");
+
+            // Actualizar estilos pestañas Desktop
+            document.querySelectorAll(".nav-tab").forEach(btn => {
+                btn.classList.remove("bg-electric-600", "text-white", "shadow-md", "shadow-electric-600/25");
+                btn.classList.add("text-white/70", "hover:text-white");
+            });
+            const activeDesktopBtn = document.getElementById(`nav-${viewName}`);
+            if (activeDesktopBtn) {
+                activeDesktopBtn.classList.add("bg-electric-600", "text-white", "shadow-md", "shadow-electric-600/25");
+                activeDesktopBtn.classList.remove("text-white/70", "hover:text-white");
+            }
+
+            // Actualizar estilos pestañas Móvil
+            document.querySelectorAll(".mob-tab").forEach(btn => {
+                btn.classList.remove("bg-electric-600", "text-white");
+                btn.classList.add("text-white/70");
+            });
+            const activeMobBtn = document.getElementById(`mob-${viewName}`);
+            if (activeMobBtn) {
+                activeMobBtn.classList.add("bg-electric-600", "text-white");
+                activeMobBtn.classList.remove("text-white/70");
+            }
+
+            if (viewName === "dashboard") {
+                renderDashboard();
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // 4. RENDERIZADO DEL CATÁLOGO (EXPLORAR Y COMPRAR)
+        function renderCatalog() {
+            const grid = document.getElementById("catalogGrid");
+            const noResults = document.getElementById("noResultsBox");
+            const counter = document.getElementById("catalogCounter");
+
+            // Filtrado
+            let filtered = tools.filter(item => {
+                const matchCat = activeCategory === "Todos" || item.category === activeCategory;
+                const q = searchTerm.toLowerCase().trim();
+                const matchQuery = 
+                    item.name.toLowerCase().includes(q) ||
+                    item.description.toLowerCase().includes(q) ||
+                    item.category.toLowerCase().includes(q) ||
+                    item.features.some(f => f.toLowerCase().includes(q));
+                return matchCat && matchQuery;
+            });
+
+            // Ordenamiento
+            if (sortOption === "price-asc") {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortOption === "price-desc") {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortOption === "rating") {
+                filtered.sort((a, b) => b.rating - a.rating);
+            }
+
+            counter.textContent = `${filtered.length} ${filtered.length === 1 ? 'herramienta disponible' : 'herramientas disponibles'}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                noResults.classList.remove("hidden");
+                return;
+            }
+            noResults.classList.add("hidden");
+
+            grid.innerHTML = filtered.map(tool => {
+                const isComparing = compareIds.includes(tool.id);
+                const inCart = cart.some(c => c.id === tool.id);
+                const priceTag = tool.price === 0 
+                    ? `<span class="text-2xl font-black text-white">Gratis</span>`
+                    : `<span class="text-2xl font-black text-white">$${tool.price.toFixed(2)}</span><span class="text-xs text-white/50 ml-1">USD</span>`;
+
+                return `
+                <article class="glass-card rounded-2xl p-6 flex flex-col justify-between relative group ${isComparing ? 'ring-2 ring-electric-500 border-electric-500' : ''}">
+                    <div>
+                        <!-- Cabecera Tarjeta -->
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-void border border-electric-500/30 flex items-center justify-center text-electric-400 group-hover:bg-electric-600 group-hover:text-white transition">
+                                    <i class="ph-bold ${tool.icon} text-2xl"></i>
+                                </div>
+                                <div>
+                                    <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-electric-600/20 text-electric-400 border border-electric-500/30">
+                                        ${tool.category}
+                                    </span>
+                                    <div class="text-xs text-white/50 mt-1">por <span class="text-white/80 font-medium">${tool.creator}</span></div>
+                                </div>
+                            </div>
+
+                            <!-- Rating -->
+                            <div class="flex items-center gap-1 bg-void px-2.5 py-1 rounded-lg border border-white/10 text-xs font-bold text-white">
+                                <i class="ph-fill ph-star text-electric-400"></i>
+                                <span>${tool.rating.toFixed(1)}</span>
+                            </div>
+                        </div>
+
+                        <!-- Nombre y Descripción -->
+                        <h3 class="text-lg font-extrabold text-white mb-2 group-hover:text-electric-400 transition">${tool.name}</h3>
+                        <p class="text-xs sm:text-sm text-white/70 leading-relaxed mb-4 line-clamp-2">${tool.description}</p>
+
+                        <!-- Lista de Características -->
+                        <ul class="space-y-2 mb-5 pt-3 border-t border-white/10">
+                            ${tool.features.map(f => `
+                                <li class="flex items-center gap-2 text-xs text-white/85">
+                                    <i class="ph-bold ph-check-circle text-electric-500 shrink-0 text-sm"></i>
+                                    <span class="truncate">${f}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <!-- Pie de Tarjeta: Precio + Botones -->
+                    <div class="pt-4 border-t border-white/10 space-y-3">
+                        <div class="flex items-baseline justify-between">
+                            <div>${priceTag}</div>
+                            <span class="text-[11px] font-semibold text-electric-400 bg-electric-600/10 px-2 py-0.5 rounded border border-electric-500/20">
+                                ${tool.license}
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <!-- Botón Comparar -->
+                            <button 
+                                onclick="toggleCompare(${tool.id})" 
+                                class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                                    isComparing 
+                                    ? 'bg-electric-600/25 border-electric-500 text-electric-400' 
+                                    : 'bg-void border-white/15 text-white/80 hover:border-electric-500/50 hover:text-white'
+                                }"
+                            >
+                                <i class="ph-bold ${isComparing ? 'ph-check-square' : 'ph-square'} text-base"></i>
+                                <span>${isComparing ? 'Seleccionado' : 'Comparar'}</span>
+                            </button>
+
+                            <!-- Botón Añadir / Comprar -->
+                            <button 
+                                onclick="addToCart(${tool.id})" 
+                                class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer shadow-md ${
+                                    inCart 
+                                    ? 'bg-white text-void hover:bg-white/90' 
+                                    : 'bg-electric-600 hover:bg-electric-500 text-white shadow-electric-600/25'
+                                }"
+                            >
+                                <i class="ph-bold ${inCart ? 'ph-check' : 'ph-shopping-cart-simple'} text-base"></i>
+                                <span>${inCart ? 'En Carrito' : 'Comprar'}</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        // Eventos de Categoría, Búsqueda y Orden
+        document.querySelectorAll(".cat-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".cat-btn").forEach(b => {
+                    b.classList.remove("bg-electric-600", "text-white", "shadow-md", "shadow-electric-600/20");
+                    b.classList.add("bg-obsidian", "text-white/70", "border", "border-white/10");
+                });
+                btn.classList.add("bg-electric-600", "text-white", "shadow-md", "shadow-electric-600/20");
+                btn.classList.remove("bg-obsidian", "text-white/70", "border", "border-white/10");
+                activeCategory = btn.dataset.cat;
+                renderCatalog();
+            });
+        });
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchTerm = e.target.value;
+            renderCatalog();
+        });
+
+        document.getElementById("sortSelect").addEventListener("change", (e) => {
+            sortOption = e.target.value;
+            renderCatalog();
+        });
+
+        function resetCatalogFilters() {
+            activeCategory = "Todos";
+            searchTerm = "";
+            sortOption = "featured";
+            document.getElementById("searchInput").value = "";
+            document.getElementById("sortSelect").value = "featured";
+            document.querySelectorAll(".cat-btn").forEach(b => {
+                if (b.dataset.cat === "Todos") {
+                    b.classList.add("bg-electric-600", "text-white");
+                    b.classList.remove("bg-obsidian", "text-white/70", "border", "border-white/10");
+                } else {
+                    b.classList.remove("bg-electric-600", "text-white");
+                    b.classList.add("bg-obsidian", "text-white/70", "border", "border-white/10");
+                }
+            });
+            renderCatalog();
+        }
+
+        // 5. PUBLICAR NUEVA HERRAMIENTA (VENDER)
+        document.getElementById("publishToolForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("sellName").value.trim();
+            const category = document.getElementById("sellCategory").value;
+            const price = parseFloat(document.getElementById("sellPrice").value) || 0;
+            const license = document.getElementById("sellLicense").value;
+            const difficulty = document.getElementById("sellDifficulty").value;
+            const icon = document.getElementById("sellIcon").value;
+            const support = document.getElementById("sellSupport").value;
+            const description = document.getElementById("sellDescription").value.trim();
+            const f1 = document.getElementById("sellFeat1").value.trim();
+            const f2 = document.getElementById("sellFeat2").value.trim();
+            const f3 = document.getElementById("sellFeat3").value.trim();
+
+            const newId = Date.now();
+            const newTool = {
+                id: newId,
+                name,
+                category,
+                price,
+                license,
+                rating: 5.0,
+                reviews: 1,
+                difficulty,
+                support,
+                creator: "Tú (Vendedor Verificado)",
+                icon,
+                description,
+                features: [f1, f2, f3]
+            };
+
+            // Añadir al catálogo y a mis ventas
+            tools.unshift(newTool);
+            mySales.unshift({
+                id: newId,
+                name,
+                price,
+                salesCount: 0,
+                status: "Activo"
+            });
+
+            this.reset();
+            updateDashboardBadge();
+            renderCatalog();
+            showToast(`¡"${name}" publicada con éxito en UCore SHOP!`);
+            switchView("explore");
+        });
+
+        // 6. CARRITO DE COMPRAS Y CHECKOUT SIMULADO
+        function addToCart(id) {
+            const tool = tools.find(t => t.id === id);
+            if (!tool) return;
+
+            const exists = cart.some(item => item.id === id);
+            if (exists) {
+                toggleCartDrawer(true);
+                return;
+            }
+
+            cart.push(tool);
+            updateCartUI();
+            renderCatalog();
+            showToast(`"${tool.name}" añadida al carrito.`);
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+            renderCatalog();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById("cartBadge");
+            const container = document.getElementById("cartItemsContainer");
+            const subtotalEl = document.getElementById("cartSubtotal");
+            const totalEl = document.getElementById("cartTotal");
+            const checkoutBtn = document.getElementById("btnProceedCheckout");
+
+            badge.textContent = cart.length;
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            subtotalEl.textContent = `$${total.toFixed(2)} USD`;
+            totalEl.textContent = `$${total.toFixed(2)} USD`;
+
+            if (cart.length === 0) {
+                checkoutBtn.disabled = true;
+                container.innerHTML = `
+                    <div class="text-center py-14">
+                        <div class="w-14 h-14 rounded-2xl bg-void border border-white/10 text-electric-500 flex items-center justify-center mx-auto mb-3">
+                            <i class="ph-bold ph-shopping-cart text-2xl"></i>
+                        </div>
+                        <p class="text-sm font-bold text-white mb-1">Tu carrito está vacío</p>
+                        <p class="text-xs text-white/50">Explora el catálogo y añade herramientas digitales.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            container.innerHTML = cart.map(item => `
+                <div class="bg-void border border-white/10 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-lg bg-electric-600/15 text-electric-400 flex items-center justify-center shrink-0">
+                            <i class="ph-bold ${item.icon} text-lg"></i>
+                        </div>
+                        <div class="truncate">
+                            <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
+                            <span class="text-xs text-electric-400 font-semibold">${item.price === 0 ? 'Gratis' : '$' + item.price.toFixed(2) + ' USD'}</span>
+                        </div>
+                    </div>
+                    <button onclick="removeFromCart(${item.id})" class="p-2 text-white/50 hover:text-white hover:bg-white/10 rounded-lg transition cursor-pointer" title="Eliminar">
+                        <i class="ph-bold ph-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function toggleCartDrawer(open) {
+            const overlay = document.getElementById("cartOverlay");
+            const drawer = document.getElementById("cartDrawer");
+            if (open) {
+                overlay.classList.remove("hidden");
+                drawer.classList.remove("translate-x-full");
+            } else {
+                overlay.classList.add("hidden");
+                drawer.classList.add("translate-x-full");
+            }
+        }
+
+        function openCheckoutModal() {
+            if (cart.length === 0) return;
+            toggleCartDrawer(false);
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById("checkoutItemCount").textContent = `${cart.length} ${cart.length === 1 ? 'herramienta digital' : 'herramientas digitales'}`;
+            document.getElementById("checkoutTotalAmount").textContent = `$${total.toFixed(2)}`;
+
+            const modal = document.getElementById("checkoutModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById("checkoutModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function selectPaymentMethod(method) {
+            selectedPayment = method;
+            document.querySelectorAll(".pay-method-btn").forEach(btn => {
+                btn.classList.remove("border-electric-500", "bg-electric-600/15", "text-white");
+                btn.classList.add("border-white/10", "bg-void", "text-white/70");
+            });
+            event.currentTarget.classList.add("border-electric-500", "bg-electric-600/15", "text-white");
+            event.currentTarget.classList.remove("border-white/10", "bg-void", "text-white/70");
+
+            const cardGroup = document.getElementById("cardNumberGroup");
+            cardGroup.style.display = method === "Tarjeta" ? "block" : "none";
+        }
+
+        function generateLicenseKey() {
+            const block = () => Math.random().toString(36).substring(2, 6).toUpperCase();
+            return `UCORE-${block()}-${block()}-${block()}`;
+        }
+
+        function completeOrder() {
+            const today = new Date().toLocaleDateString("es-ES", { day: "2-digit", month: "short", year: "numeric" });
+
+            cart.forEach(item => {
+                myPurchases.unshift({
+                    id: item.id,
+                    name: item.name,
+                    price: item.price,
+                    license: item.license,
+                    date: today,
+                    key: generateLicenseKey()
+                });
+
+                // Si el producto también está en "Mis Ventas", sumar una venta simulada
+                const saleEntry = mySales.find(s => s.id === item.id);
+                if (saleEntry) {
+                    saleEntry.salesCount += 1;
+                }
+            });
+
+            cart = [];
+            updateCartUI();
+            renderCatalog();
+            updateDashboardBadge();
+            closeCheckoutModal();
+            showToast("¡Compra completada! Licencias generadas en tu panel.");
+            switchView("dashboard");
+        }
+
+        // 7. PANEL MIS COMPRAS Y VENTAS
+        function updateDashboardBadge() {
+            document.getElementById("badgeDashboardCount").textContent = myPurchases.length + mySales.length;
+        }
+
+        function renderDashboard() {
+            const purchasesContainer = document.getElementById("purchasedListContainer");
+            const publishedContainer = document.getElementById("publishedListContainer");
+
+            // Calcular KPIs
+            const totalEarnings = mySales.reduce((acc, s) => acc + (s.price * s.salesCount), 0);
+            document.getElementById("kpiEarnings").textContent = `$${totalEarnings.toFixed(2)}`;
+            document.getElementById("kpiPublished").textContent = mySales.length;
+            document.getElementById("kpiPurchased").textContent = myPurchases.length;
+
+            // Renderizar Compras
+            if (myPurchases.length === 0) {
+                purchasesContainer.innerHTML = `<p class="text-xs text-white/50 text-center py-8">Aún no has adquirido herramientas.</p>`;
+            } else {
+                purchasesContainer.innerHTML = myPurchases.map(p => `
+                    <div class="bg-void border border-white/10 rounded-xl p-4 space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h4 class="text-sm font-bold text-white">${p.name}</h4>
+                                <span class="text-[11px] text-white/50">Adquirido el ${p.date} • ${p.license}</span>
+                            </div>
+                            <span class="text-xs font-extrabold text-electric-400">${p.price === 0 ? 'Gratis' : '$' + p.price.toFixed(2)}</span>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-obsidian border border-electric-500/25 rounded-lg px-3 py-2">
+                            <div>
+                                <span class="block text-[10px] uppercase text-white/40 font-bold">Clave de Licencia</span>
+                                <code class="text-xs font-mono font-bold text-electric-400">${p.key}</code>
+                            </div>
+                            <button onclick="downloadToolPackage('${p.name.replace(/'/g, "\\'")}', '${p.key}')" class="inline-flex items-center justify-center gap-1.5 bg-electric-600 hover:bg-electric-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">
+                                <i class="ph-bold ph-download-simple"></i>
+                                <span>Descargar</span>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Renderizar Ventas
+            if (mySales.length === 0) {
+                publishedContainer.innerHTML = `<p class="text-xs text-white/50 text-center py-8">No has publicado herramientas todavía.</p>`;
+            } else {
+                publishedContainer.innerHTML = mySales.map(s => {
+                    const revenue = s.price * s.salesCount;
+                    return `
+                    <div class="bg-void border border-white/10 rounded-xl p-4 flex items-center justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h4 class="text-sm font-bold text-white">${s.name}</h4>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-electric-600/20 text-electric-400 border border-electric-500/30">${s.status}</span>
+                            </div>
+                            <div class="text-xs text-white/60 mt-1">
+                                Precio: <strong class="text-white">$${s.price.toFixed(2)}</strong> • Ventas: <strong class="text-white">${s.salesCount}</strong>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-[10px] uppercase text-white/40 font-bold">Ganancia</div>
+                            <div class="text-base font-black text-electric-400">$${revenue.toFixed(2)}</div>
+                        </div>
+                    </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function downloadToolPackage(name, key) {
+            showToast(`Descargando paquete oficial de "${name}" (${key})...`);
+        }
+
+        // 8. COMPARADOR INTERACTIVO LADO A LADO
+        function toggleCompare(id) {
+            const idx = compareIds.indexOf(id);
+            if (idx > -1) {
+                compareIds.splice(idx, 1);
+            } else {
+                if (compareIds.length >= 3) {
+                    showToast("Máximo 3 herramientas simultáneas en el comparador.");
+                    return;
+                }
+                compareIds.push(id);
+            }
+            updateCompareBar();
+            renderCatalog();
+        }
+
+        function clearCompare() {
+            compareIds = [];
+            updateCompareBar();
+            renderCatalog();
+        }
+
+        function updateCompareBar() {
+            const bar = document.getElementById("compareFloatingBar");
+            const counter = document.getElementById("compareCounter");
+            const pills = document.getElementById("comparePills");
+
+            counter.textContent = compareIds.length;
+
+            if (compareIds.length > 0) {
+                bar.classList.remove("translate-y-32", "opacity-0", "pointer-events-none");
+                bar.classList.add("translate-y-0", "opacity-100");
+            } else {
+                bar.classList.add("translate-y-32", "opacity-0", "pointer-events-none");
+                bar.classList.remove("translate-y-0", "opacity-100");
+            }
+
+            pills.innerHTML = compareIds.map(id => {
+                const t = tools.find(item => item.id === id);
+                if (!t) return "";
+                return `
+                    <span class="inline-flex items-center gap-1.5 bg-void border border-electric-500/40 text-xs font-semibold text-white px-2.5 py-1 rounded-lg whitespace-nowrap">
+                        <span>${t.name}</span>
+                        <button onclick="toggleCompare(${t.id})" class="text-white/50 hover:text-white cursor-pointer">
+                            <i class="ph-bold ph-x"></i>
+                        </button>
+                    </span>
+                `;
+            }).join('');
+        }
+
+        function openCompareModal() {
+            if (compareIds.length < 2) {
+                showToast("Selecciona al menos 2 herramientas para comparar.");
+                return;
+            }
+
+            const selected = compareIds.map(id => tools.find(t => t.id === id));
+            const allFeatures = [...new Set(selected.flatMap(t => t.features))];
+
+            const html = `
+                <table class="w-full text-left border-collapse min-w-[640px]">
+                    <thead>
+                        <tr>
+                            <th class="p-4 bg-void border-b border-white/10 text-xs font-extrabold uppercase tracking-wider text-white/60 w-1/4 rounded-tl-xl">
+                                Especificación
+                            </th>
+                            ${selected.map(t => `
+                                <th class="p-4 bg-void border-b border-white/10 text-center">
+                                    <div class="w-11 h-11 rounded-xl bg-electric-600/20 border border-electric-500/30 text-electric-400 flex items-center justify-center mx-auto mb-2">
+                                        <i class="ph-bold ${t.icon} text-xl"></i>
+                                    </div>
+                                    <div class="text-base font-black text-white">${t.name}</div>
+                                    <div class="text-xs font-bold text-electric-400 mt-0.5">${t.category}</div>
+                                </th>
+                            `).join('')}
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/10 text-sm">
+                        <tr>
+                            <td class="p-4 font-bold text-white/80">Precio</td>
+                            ${selected.map(t => `
+                                <td class="p-4 text-center text-lg font-black text-white">
+                                    ${t.price === 0 ? 'Gratis' : '$' + t.price.toFixed(2) + ' USD'}
+                                </td>
+                            `).join('')}
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-bold text-white/80">Licencia</td>
+                            ${selected.map(t => `
+                                <td class="p-4 text-center">
+                                    <span class="px-2.5 py-1 rounded-md bg-electric-600/15 border border-electric-500/30 text-xs font-bold text-electric-400">${t.license}</span>
+                                </td>
+                            `).join('')}
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-bold text-white/80">Valoración</td>
+                            ${selected.map(t => `
+                                <td class="p-4 text-center font-bold text-white">
+                                    <span class="inline-flex items-center gap-1 text-electric-400">
+                                        <i class="ph-fill ph-star"></i> ${t.rating.toFixed(1)}
+                                    </span>
+                                    <span class="text-xs text-white/50">(${t.reviews})</span>
+                                </td>
+                            `).join('')}
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-bold text-white/80">Nivel de Dificultad</td>
+                            ${selected.map(t => `
+                                <td class="p-4 text-center text-xs font-semibold text-white/80">${t.difficulty}</td>
+                            `).join('')}
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-bold text-white/80">Soporte</td>
+                            ${selected.map(t => `
+                                <td class="p-4 text-center text-xs font-semibold text-white/80">${t.support}</td>
+                            `).join('')}
+                        </tr>
+
+                        <!-- Matriz de Características -->
+                        ${allFeatures.map(feat => `
+                            <tr class="hover:bg-white/[0.02]">
+                                <td class="p-4 text-xs sm:text-sm text-white/80">${feat}</td>
+                                ${selected.map(t => {
+                                    const included = t.features.includes(feat);
+                                    return `
+                                        <td class="p-4 text-center">
+                                            ${included 
+                                                ? `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-electric-600 text-white shadow-md shadow-electric-600/40"><i class="ph-bold ph-check"></i></span>`
+                                                : `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-void border border-white/10 text-white/30"><i class="ph-bold ph-minus"></i></span>`
+                                            }
+                                        </td>
+                                    `;
+                                }).join('')}
+                            </tr>
+                        `).join('')}
+
+                        <!-- Fila Acción -->
+                        <tr>
+                            <td class="p-4"></td>
+                            ${selected.map(t => `
+                                <td class="p-4 text-center">
+                                    <button onclick="closeCompareModal(); addToCart(${t.id}); toggleCartDrawer(true);" class="w-full py-2.5 px-4 bg-electric-600 hover:bg-electric-500 text-white font-bold text-xs rounded-xl transition cursor-pointer shadow-lg shadow-electric-600/25">
+                                        Añadir al Carrito
+                                    </button>
+                                </td>
+                            `).join('')}
+                        </tr>
+                    </tbody>
+                </table>
+            `;
+
+            document.getElementById("compareTableWrapper").innerHTML = html;
+            const modal = document.getElementById("compareModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeCompareModal() {
+            const modal = document.getElementById("compareModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // 9. TOAST NOTIFICATION
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById("toastNotification");
+            document.getElementById("toastText").textContent = msg;
+            toast.classList.remove("translate-x-[120%]", "opacity-0");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("translate-x-[120%]", "opacity-0");
+            }, 3400);
+        }
+
+        // Cerrar modales al hacer clic en el fondo
+        window.addEventListener("click", (e) => {
+            if (e.target.id === "checkoutModal") closeCheckoutModal();
+            if (e.target.id === "compareModal") closeCompareModal();
+        });
+
+        // Inicialización
+        renderCatalog();
+        updateCartUI();
+        updateDashboardBadge();
+    </script>
+</body>
+</html>
